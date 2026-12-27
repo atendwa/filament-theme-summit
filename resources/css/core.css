@@ -718,6 +718,10 @@ input:focus-visible + .fi-btn {
     border-radius: 0;
     margin: 0;
 }
+.fi-btn-group > .fi-btn ~ .fi-btn {
+    margin-inline-start: -1px;
+}
+
 .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn) {
     border-start-start-radius: var(--sk-radius-control);
     border-end-start-radius: var(--sk-radius-control);
@@ -1256,7 +1260,7 @@ input[type='checkbox'].fi-checkbox-input {
 }
 
 @media (max-width: 40rem) {
-    .fi-ta-header-toolbar > .fi-ta-actions:not(:has(> *)) {
+    .fi-ta-header-toolbar > .fi-ta-actions:not(:has(> :not([style*='display: none']))) {
         display: none;
     }
 }
