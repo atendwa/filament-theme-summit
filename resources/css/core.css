@@ -1260,7 +1260,7 @@ input[type='checkbox'].fi-checkbox-input {
 }
 
 @media (max-width: 40rem) {
-    .fi-ta-header-toolbar > .fi-ta-actions:not(:has(> *)) {
+    .fi-ta-header-toolbar > .fi-ta-actions:not(:has(> :not([style*='display: none']))) {
         display: none;
     }
 }
