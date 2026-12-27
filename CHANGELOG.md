@@ -13,6 +13,7 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 
 ### Changed
 
+- Icons beside words are paler than the words, code is as large as the text around it, and pointing at a row or an entry gives a lighter colour.
 - Charts have a line that grows stronger towards the last point, a soft glow, a fading area and a dotted grid.
 - Fields, editors, search boxes and buttons have the light line of a card.
 - Charts mark the last point of a line and show fewer dates.
@@ -21,6 +22,7 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 
 ### Fixed
 
+- The last row of a table keeps its corners in Firefox.
 - An empty table keeps the ends of its head in Firefox.
 - Widgets beside each other have the same height.
 - The top and bottom of a window follow its round corners.

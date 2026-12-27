@@ -250,6 +250,10 @@
 :root.fi .fi-body :is(code, pre, kbd, .font-mono, .fi-font-mono, .cm-editor) {
     font-size-adjust: none;
 }
+/* Letters of one width look larger than those of the text beside them, so they are drawn at about 14px beside 16px. */
+:root.fi .fi-body :is(code, kbd, .font-mono, .fi-font-mono):not(pre *) {
+    font-size-adjust: 0.48;
+}
 :root.fi:has(> body > [data-body]):not(:has(> body > [data-heading]))
     .fi-body
     :is(
@@ -486,8 +490,9 @@
 .fi-dropdown-header span {
     color: var(--sk-ink);
 }
+:is(.fi-ta-text-item, .fi-in-text-item):not(.fi-color) > .fi-icon:not(.fi-color),
 .fi-dropdown-list-item > .fi-icon:not(.fi-color) {
-    color: var(--sk-icon);
+    color: var(--sk-icon-soft);
 }
 .fi-dropdown-list-item:not(.fi-disabled, [disabled], .fi-color):is(:hover, :focus-visible, .fi-selected) {
     background-color: var(--sk-hover);
@@ -578,19 +583,23 @@
     color: var(--sk-bar-icon, var(--sk-icon));
 }
 .fi-body {
-    --sk-nav-icon: 71%;
+    --sk-hover-over: color-mix(in oklab, var(--sk-ink) 3.5%, transparent);
+    --sk-icon-share: 75%;
+    /* An icon beside words is heavier than they are, so it is paler. */
+    --sk-icon-soft: color-mix(in oklab, var(--sk-icon) var(--sk-icon-share), transparent);
 }
 .dark .fi-body {
-    --sk-nav-icon: 55%;
+    --sk-hover-over: color-mix(in oklab, var(--sk-ink) 6%, transparent);
+    --sk-icon-share: 67%;
 }
 .fi-topbar-item-btn > .fi-icon,
 .fi-sidebar-item-btn > .fi-icon {
-    color: color-mix(in oklab, var(--sk-bar-icon, var(--sk-icon)) var(--sk-nav-icon), transparent);
+    color: color-mix(in oklab, var(--sk-bar-icon, var(--sk-icon)) var(--sk-icon-share), transparent);
     stroke-width: 1.25;
 }
 .fi-topbar-item-btn:is(:hover, :focus-visible),
 .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:is(:hover, :focus-visible) {
-    background-color: var(--sk-bar-hover, var(--sk-hover));
+    background-color: var(--sk-bar-hover, var(--sk-hover-over));
 }
 .fi-topbar-item.fi-active .fi-topbar-item-btn,
 .fi-sidebar-item.fi-active.fi-active > .fi-sidebar-item-btn {
@@ -617,7 +626,7 @@
     --sk-bar-head: var(--sk-ink);
     --sk-bar-ink: var(--sk-ink-2);
     --sk-bar-icon: var(--sk-icon);
-    --sk-bar-hover: var(--sk-hover);
+    --sk-bar-hover: var(--sk-hover-over);
     --sk-bar-active: var(--sk-active);
     --sk-bar-active-ink: var(--sk-active-ink);
 }
@@ -708,7 +717,7 @@
     font-weight: var(--sk-button-weight, 500);
 }
 .fi-btn:not(.fi-color) > .fi-icon {
-    color: var(--sk-icon);
+    color: var(--sk-icon-soft);
 }
 .fi-btn:is(label, [aria-pressed]):not(input:checked + label, [aria-pressed='true']) {
     background-color: var(--sk-surface);
@@ -872,9 +881,11 @@ input:focus-visible + .fi-btn {
     min-height: 40px;
     border-radius: var(--sk-radius-item);
 }
-.fi-tabs-item .fi-tabs-item-label,
-.fi-tabs-item > .fi-icon {
+.fi-tabs-item .fi-tabs-item-label {
     color: var(--sk-ink-2);
+}
+.fi-tabs-item > .fi-icon {
+    color: var(--sk-icon-soft);
 }
 .fi-tabs-item .fi-tabs-item-label {
     font-weight: 400;
@@ -958,9 +969,11 @@ input:focus-visible + .fi-btn {
 .fi-input-wrp :is(.fi-input-wrp-prefix, .fi-input-wrp-suffix) {
     border-color: var(--sk-line);
 }
-.fi-input-wrp-label,
-.fi-input-wrp :is(.fi-input-wrp-prefix, .fi-input-wrp-suffix) > .fi-icon:not(.fi-color) {
+.fi-input-wrp-label {
     color: var(--sk-ink-3);
+}
+.fi-input-wrp :is(.fi-input-wrp-prefix, .fi-input-wrp-suffix) > .fi-icon:not(.fi-color) {
+    color: var(--sk-icon-soft);
 }
 :is(
     input.fi-input,
@@ -1282,16 +1295,15 @@ input[type='checkbox'].fi-checkbox-input {
 .fi-ta-content-ctn {
     scrollbar-width: thin;
 }
-/* Firefox cannot inset the bar, so its ends are cut off, but not of an empty table or while a menu is open. */
+/* Firefox cannot inset the bar, so its ends are cut off. Only while there is a bar (theme.js says so), or the last row loses its corners. */
 @supports not selector(::-webkit-scrollbar) {
     .fi-ta-content-ctn {
         --cut: calc(var(--sk-radius-card) * 0.75);
         scrollbar-color: var(--sk-check-line) transparent;
     }
-    .fi-ta-content-ctn:not(
-        :has([aria-expanded='true'], .fi-dropdown-panel:not([style*='display: none'])),
-        :has(+ .fi-ta-empty-state)
-    ) {
+    .fi-ta-content-ctn[data-has-bar]:not(
+            :has([aria-expanded='true'], .fi-dropdown-panel:not([style*='display: none']))
+        ) {
         clip-path: polygon(
             0 0,
             100% 0,
@@ -1339,7 +1351,7 @@ input[type='checkbox'].fi-checkbox-input {
 .fi-ta-ctn
     :is(.fi-ta-header-toolbar, .fi-pagination)
     :is(.fi-input-wrp, .fi-icon-btn:not(.fi-input-wrp *)):not(.fi-modal-window *, .fi-dropdown-panel *) {
-    --sk-ink-3: var(--sk-ink-2);
+    --sk-ink-3: color-mix(in oklab, var(--sk-ink-2) 85%, var(--sk-surface));
     background-color: var(--sk-tool);
     box-shadow: var(--sk-tool-line);
     border-radius: var(--sk-radius-button, var(--sk-radius-control));
