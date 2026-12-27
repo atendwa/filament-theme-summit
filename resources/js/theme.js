@@ -26,6 +26,22 @@ window.addEventListener('theme-changed', (event) => {
     fadeOver(() => window.dispatchEvent(Object.assign(again, { isFading: true })));
 });
 
+/* Tells which tables have a bar to scroll sideways, for the Firefox rule in core.css. */
+if (!CSS.supports('selector(::-webkit-scrollbar)')) {
+    const tables = new ResizeObserver((entries) =>
+        entries.forEach(({ target }) =>
+            target.toggleAttribute('data-has-bar', target.offsetHeight - target.clientHeight > 3)
+        )
+    );
+    const watch = () => document.querySelectorAll('.fi-ta-content-ctn').forEach((table) => tables.observe(table));
+
+    new MutationObserver(watch).observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributeFilter: ['data-has-bar']
+    });
+}
+
 const slideTabMark = (changes) => {
     if (isStill()) return;
 

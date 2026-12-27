@@ -50,12 +50,12 @@
     --sk-radius-badge: 6px;
     --sk-page: oklch(0.975 0.008 var(--h-gray));
     --sk-tint: oklch(0.975 0.007 var(--h-gray));
-    --sk-hover: oklch(0.96 0.012 var(--h-gray));
+    --sk-hover: oklch(0.973 0.009 var(--h-gray));
     --sk-active: oklch(0.945 0.032 var(--h-gray));
     --sk-line: oklch(0.915 0.012 var(--h-gray));
     --sk-card: 0 0 0 1px oklch(0.4 0.06 var(--h-gray) / 0.07), 0 1px 3px oklch(0.3 0.08 var(--h-gray) / 0.06);
     --sk-stripe: transparent;
-    --sk-row-hover: oklch(0.98 0.008 var(--h-gray));
+    --sk-row-hover: oklch(0.988 0.005 var(--h-gray));
     --sk-side: #fff;
 }
 :root.fi.dark {
@@ -71,7 +71,7 @@
     --sk-line: oklch(0.31 0.028 var(--h-gray));
     --sk-button: oklch(0.27 0.028 var(--h-gray));
     --sk-card: 0 0 0 1px oklch(0.29 0.028 var(--h-gray));
-    --sk-row-hover: oklch(0.24 0.026 var(--h-gray));
+    --sk-row-hover: oklch(0.232 0.025 var(--h-gray));
     --sk-side: oklch(0.2 0.022 var(--h-gray));
 }
 
