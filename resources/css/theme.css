@@ -126,11 +126,6 @@
 .fi-wi-stats-overview-stat-content {
     row-gap: 0.25rem;
 }
-.fi-main a.bg-white.ring-1.shadow-sm:hover {
-    box-shadow:
-        0 0 0 1.5px var(--primary-400),
-        0 10px 24px -14px oklch(0.3 0.12 var(--h-gray) / 0.35);
-}
 
 .fi-ta-table > thead > tr > *,
 .fi-ta-table > thead .fi-ta-header-cell-sort-btn {
