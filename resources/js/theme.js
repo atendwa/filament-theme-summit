@@ -1,5 +1,16 @@
 import './charts.js';
 
+/* The size of one dot of the screen, and of a line of whole dots. At 125% a line of 1px is one dot here and two there. */
+const measureDots = () => {
+    const { style } = document.documentElement;
+
+    style.setProperty('--sk-dot', `${1 / devicePixelRatio}px`);
+    style.setProperty('--sk-hair', `${Math.max(1, Math.floor(devicePixelRatio)) / devicePixelRatio}px`);
+};
+
+measureDots();
+window.addEventListener('resize', measureDots);
+
 const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const fadeOver = (change) =>
