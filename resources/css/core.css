@@ -343,6 +343,16 @@
 .fi-empty-state-description {
     text-wrap: balance;
 }
+/* Room between a heading and its description. */
+:is(
+    .fi-header-heading + .fi-header-subheading,
+    .fi-section-header-heading + .fi-section-header-description,
+    .fi-ta-header-heading + .fi-ta-header-description,
+    .fi-modal-heading + .fi-modal-description,
+    .fi-empty-state-heading + .fi-empty-state-description
+) {
+    padding-top: 2px;
+}
 
 :is(
     .fi-breadcrumbs-item-label,

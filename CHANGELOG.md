@@ -13,6 +13,7 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 
 ### Changed
 
+- A heading and its description have a little more room between them.
 - Descriptions stay within a readable width and break into even lines, and meters are thinner.
 - The band of numbers is taller, with the numbers in the middle.
 - Icons beside words are paler than the words, code is as large as the text around it, and pointing at a row or an entry gives a lighter colour.
