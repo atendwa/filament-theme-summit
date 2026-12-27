@@ -148,6 +148,7 @@ Appearance page. Your browser remembers which one you chose. Outside local devel
 - [Summit](https://github.com/atendwa/filament-theme-summit)
 - [Codebook](https://github.com/atendwa/filament-theme-codebook)
 - [Harbour](https://github.com/atendwa/filament-theme-harbour)
+- [Abacus](https://github.com/atendwa/filament-theme-abacus)
 
 ## Extending
 
