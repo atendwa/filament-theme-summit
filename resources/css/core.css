@@ -1428,6 +1428,11 @@ a.fi-wi-stats-overview-stat {
 .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-chart {
     border-radius: 0 0 var(--sk-radius-card) var(--sk-radius-card);
 }
+/* Widgets beside each other end at the same height. */
+.fi-wi-widget,
+.fi-wi-widget > .fi-section {
+    height: 100%;
+}
 .fi-wi-chart .fi-wi-chart-text-color {
     color: var(--sk-ink-3);
 }
