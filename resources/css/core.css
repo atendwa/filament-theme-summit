@@ -573,7 +573,7 @@
     color: var(--sk-bar-icon, var(--sk-icon));
 }
 .fi-body {
-    --sk-nav-icon: 68%;
+    --sk-nav-icon: 71%;
 }
 .dark .fi-body {
     --sk-nav-icon: 55%;
@@ -598,7 +598,7 @@
 }
 .fi-topbar-item.fi-active .fi-topbar-item-btn > .fi-icon,
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
-    color: color-mix(in oklab, var(--sk-bar-active-ink, var(--sk-active-ink)) 74%, transparent);
+    color: color-mix(in oklab, var(--sk-bar-active-ink, var(--sk-active-ink)) 68%, transparent);
 }
 .fi-sidebar-group-label {
     font-weight: 600;
