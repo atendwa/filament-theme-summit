@@ -110,7 +110,8 @@
     --sk-float:
         0 0 0 1px var(--sk-line), 0 2px 4px oklch(0.2 0.03 var(--h-gray) / 0.08),
         0 16px 40px -8px oklch(0.2 0.03 var(--h-gray) / 0.22);
-    --sk-control: inset 0 0 0 1px var(--sk-line-strong);
+    --sk-control: inset 0 0 0 1px var(--sk-line);
+    --sk-check-line: color-mix(in oklab, var(--sk-line-strong) 60%, var(--sk-line));
     --sk-focus-ring: 0 0 0 2px var(--sk-focus);
     --sk-radius-card: 12px;
     --sk-radius-control: 8px;
@@ -130,6 +131,8 @@
     --sk-chart-6: oklch(0.66 0.13 220);
     --sk-chart-area: fade;
     --sk-chart-radius: 5;
+    --sk-chart-ticks: 5;
+    --sk-chart-end: dot;
 
     --color-white: var(--sk-surface);
     --radius-xs: calc(var(--sk-radius-item) / 2);
@@ -452,6 +455,14 @@
 .fi-modal.fi-modal-slide-over > .fi-modal-window-ctn > .fi-modal-window {
     box-shadow: var(--sk-float);
 }
+.fi-modal .fi-modal-window > .fi-modal-header {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+}
+.fi-modal .fi-modal-window > .fi-modal-footer {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+}
 .fi-modal > .fi-modal-close-overlay {
     background-color: var(--sk-shade, oklch(0.2 0.03 var(--h-gray) / 0.5));
 }
@@ -562,10 +573,10 @@
     color: var(--sk-bar-icon, var(--sk-icon));
 }
 .fi-body {
-    --sk-nav-icon: 78%;
+    --sk-nav-icon: 71%;
 }
 .dark .fi-body {
-    --sk-nav-icon: 60%;
+    --sk-nav-icon: 55%;
 }
 .fi-topbar-item-btn > .fi-icon,
 .fi-sidebar-item-btn > .fi-icon {
@@ -587,7 +598,7 @@
 }
 .fi-topbar-item.fi-active .fi-topbar-item-btn > .fi-icon,
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
-    color: color-mix(in oklab, var(--sk-bar-active-ink, var(--sk-active-ink)) 70%, transparent);
+    color: color-mix(in oklab, var(--sk-bar-active-ink, var(--sk-active-ink)) 68%, transparent);
 }
 .fi-sidebar-group-label {
     font-weight: 600;
@@ -606,8 +617,17 @@
     --sk-bar-active-ink: var(--sk-active-ink);
 }
 .fi-page-sub-navigation-sidebar-ctn {
-    width: 15.5rem;
+    width: 16.25rem;
+    padding-inline-end: 0.5rem;
     flex: none;
+}
+.fi-sidebar-nav {
+    padding-inline: 1.75rem;
+}
+@media (min-width: 64rem) {
+    .fi-main-sidebar.fi-sidebar-open {
+        width: calc(var(--sidebar-width) + 0.5rem);
+    }
 }
 
 .fi-btn {
@@ -674,7 +694,7 @@
 .fi-btn.fi-outlined:not(.fi-color) {
     background-color: var(--sk-button, var(--sk-surface));
     color: var(--sk-ink);
-    box-shadow: var(--sk-button-line, inset 0 0 0 1px var(--sk-line-strong));
+    box-shadow: var(--sk-button-line, inset 0 0 0 1px var(--sk-line));
 }
 .fi-btn:not(.fi-color):not(.fi-disabled, [disabled]):hover {
     background-color: var(--sk-hover);
@@ -688,7 +708,7 @@
 .fi-btn:is(label, [aria-pressed]):not(input:checked + label, [aria-pressed='true']) {
     background-color: var(--sk-surface);
     color: var(--sk-ink);
-    box-shadow: inset 0 0 0 1px var(--sk-line-strong);
+    box-shadow: inset 0 0 0 1px var(--sk-line);
 }
 .fi-btn:is(label, [aria-pressed]):not(input:checked + label, [aria-pressed='true']):not(.fi-disabled):hover {
     background-color: var(--sk-hover);
@@ -712,7 +732,7 @@ input:focus-visible + .fi-btn {
 }
 .fi-btn-group {
     border-radius: var(--sk-radius-control);
-    box-shadow: inset 0 0 0 1px var(--sk-line-strong);
+    box-shadow: inset 0 0 0 1px var(--sk-line);
 }
 .fi-btn-group > .fi-btn {
     border-radius: 0;
@@ -721,7 +741,6 @@ input:focus-visible + .fi-btn {
 .fi-btn-group > .fi-btn ~ .fi-btn {
     margin-inline-start: -1px;
 }
-
 .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn) {
     border-start-start-radius: var(--sk-radius-control);
     border-end-start-radius: var(--sk-radius-control);
@@ -914,7 +933,7 @@ input:focus-visible + .fi-btn {
         background-color 0.15s;
 }
 .fi-input-wrp:not(.fi-disabled, .fi-invalid):hover {
-    box-shadow: var(--sk-control-hover, inset 0 0 0 1px var(--sk-ink-3));
+    box-shadow: var(--sk-control-hover, inset 0 0 0 1px var(--sk-check-line));
 }
 .fi-input-wrp:not(.fi-disabled):not(:has(.fi-input-wrp-actions :focus)):focus-within {
     box-shadow: var(--sk-control-focus, inset 0 0 0 2px var(--sk-focus));
@@ -989,7 +1008,7 @@ select.fi-select-input option {
     width: 1.125rem;
     height: 1.125rem;
     background-color: var(--sk-field, var(--sk-surface));
-    box-shadow: inset 0 0 0 1.5px var(--sk-line-strong);
+    box-shadow: inset 0 0 0 1.5px var(--sk-check-line);
     transition:
         background-color 0.15s,
         box-shadow 0.15s;
@@ -1148,7 +1167,7 @@ input[type='checkbox'].fi-checkbox-input {
     box-shadow: var(--sk-control-focus, inset 0 0 0 2px var(--sk-focus));
 }
 .fi-sc-fused-group .fi-sc > * {
-    border-color: var(--sk-line-strong);
+    border-color: var(--sk-line);
 }
 .fi-sc-fused-group .fi-input-wrp {
     background: none !important;
@@ -1258,6 +1277,45 @@ input[type='checkbox'].fi-checkbox-input {
 .fi-ta-content-ctn {
     scrollbar-width: thin;
 }
+/* Firefox cannot inset the bar, so its ends are cut off, but not while a menu in the table is open. */
+@supports not selector(::-webkit-scrollbar) {
+    .fi-ta-content-ctn {
+        --cut: calc(var(--sk-radius-card) * 0.75);
+        scrollbar-color: var(--sk-check-line) transparent;
+    }
+    .fi-ta-content-ctn:not(:has([aria-expanded='true'], .fi-dropdown-panel:not([style*='display: none']))) {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - 8px),
+            calc(100% - var(--cut)) calc(100% - 8px),
+            calc(100% - var(--cut)) 100%,
+            var(--cut) 100%,
+            var(--cut) calc(100% - 8px),
+            0 calc(100% - 8px)
+        );
+    }
+}
+@supports selector(::-webkit-scrollbar) {
+    .fi-ta-content-ctn {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+    .fi-ta-content-ctn::-webkit-scrollbar {
+        height: 14px;
+    }
+    .fi-ta-content-ctn::-webkit-scrollbar-track {
+        margin-inline: calc(var(--sk-radius-card) * 0.75);
+    }
+    .fi-ta-content-ctn::-webkit-scrollbar-thumb {
+        border: 4px solid transparent;
+        border-radius: 999px;
+        background: var(--sk-check-line) content-box;
+    }
+    .fi-ta-content-ctn::-webkit-scrollbar-thumb:hover {
+        background-color: var(--sk-line-strong);
+    }
+}
 
 @media (max-width: 40rem) {
     .fi-ta-header-toolbar > .fi-ta-actions:not(:has(> :not([style*='display: none']))) {
@@ -1267,7 +1325,7 @@ input[type='checkbox'].fi-checkbox-input {
 
 .fi-ta-ctn :is(.fi-ta-header-toolbar, .fi-pagination) {
     --sk-tool: var(--sk-button, var(--sk-surface));
-    --sk-tool-line: var(--sk-button-line, inset 0 0 0 1px var(--sk-line-strong));
+    --sk-tool-line: var(--sk-button-line, inset 0 0 0 1px var(--sk-line));
     --sk-tool-hover: var(--sk-hover);
 }
 .fi-ta-ctn
