@@ -22,6 +22,8 @@ final class SummitThemePlugin implements Plugin
 
     public const string ID = Themes::PREFIX . Theme::ID;
 
+    private bool $hasBehaviour = true;
+
     private bool $hasErrorPages = false;
 
     private bool|Closure|null $isAuthorized = null;
@@ -90,6 +92,16 @@ final class SummitThemePlugin implements Plugin
         return $this;
     }
 
+    /**
+     * Whether the theme also sets how tables, actions and the menu work, and not only how they look.
+     */
+    public function behaviour(bool $condition = true): self
+    {
+        $this->hasBehaviour = $condition;
+
+        return $this;
+    }
+
     public function register(Panel $panel): void
     {
         $this->panel = $panel;
@@ -100,6 +112,7 @@ final class SummitThemePlugin implements Plugin
 
         when(app()->isLocal(), fn () => EncryptCookies::except([Themes::COOKIE]));
         when($this->hasErrorPages, fn () => ErrorPage::register($panel));
+        when($this->hasBehaviour, fn () => Behaviour::place($panel));
 
         AppearancePage::placeInCluster($this->cluster);
 
@@ -112,7 +125,10 @@ final class SummitThemePlugin implements Plugin
             ->renderHook(PanelsRenderHook::USER_MENU_PROFILE_AFTER, fn (): HtmlString => $this->showSwitch('menu'));
     }
 
-    public function boot(Panel $panel): void {}
+    public function boot(Panel $panel): void
+    {
+        when($this->hasBehaviour && $this->isCurrent(), Behaviour::apply(...));
+    }
 
     public function look(): Look
     {
