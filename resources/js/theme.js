@@ -1,0 +1,62 @@
+import './charts.js';
+
+const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const fadeOver = (change) =>
+    document.startViewTransition && !isStill() ? document.startViewTransition(change).ready.catch(() => {}) : change();
+
+window.addEventListener('theme-changed', (event) => {
+    if (event.isFading || !document.startViewTransition) return;
+
+    event.stopImmediatePropagation();
+
+    const again = new CustomEvent('theme-changed', { detail: event.detail });
+
+    fadeOver(() => window.dispatchEvent(Object.assign(again, { isFading: true })));
+});
+
+const slideTabMark = (changes) => {
+    if (isStill()) return;
+
+    const tabs = changes.filter(({ target }) => target.classList.contains('fi-tabs-item'));
+    const from = tabs.find(
+        ({ target, oldValue }) => /\bfi-active\b/.test(oldValue) && !target.classList.contains('fi-active')
+    )?.target;
+    const row = from?.closest('.fi-tabs');
+    const to = row?.querySelector('.fi-tabs-item.fi-active');
+
+    if (!to?.offsetWidth || !from.offsetWidth) return;
+
+    const move = `translate(${from.offsetLeft - to.offsetLeft}px, ${from.offsetTop - to.offsetTop}px)`;
+    const scale = `scale(${from.offsetWidth / to.offsetWidth}, ${from.offsetHeight / to.offsetHeight})`;
+
+    row.animate(
+        { transform: [`${move} ${scale}`, 'none'] },
+        { duration: 320, easing: 'cubic-bezier(.2, 0, 0, 1)', pseudoElement: '::before' }
+    );
+};
+
+new MutationObserver(slideTabMark).observe(document.documentElement, {
+    subtree: true,
+    attributeFilter: ['class'],
+    attributeOldValue: true
+});
+
+window.addEventListener('look-changed', ({ detail: { css, data } }) => {
+    const look = document.getElementById('sk-look');
+
+    fadeOver(() => {
+        look.textContent = css;
+
+        for (const name of ['beside', 'heading', 'body']) {
+            name in data ? (look.dataset[name] = data[name]) : delete look.dataset[name];
+        }
+
+        window.repaintCharts();
+    });
+});
+
+const fadeBetweenPages = () => document.documentElement.setAttribute('wire:transition.navigate', '');
+
+fadeBetweenPages();
+document.addEventListener('alpine:navigating', ({ detail }) => detail.onSwap(fadeBetweenPages));

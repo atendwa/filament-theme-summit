@@ -1,0 +1,185 @@
+@import './core.css';
+@import './appearance.css';
+
+:root.fi {
+    --h-accent: 284;
+    --c-accent: 0.2;
+    --sk-x: 0.53;
+    --sk-font: 'Geist Variable';
+    --sk-heading: 'Geist Variable';
+    --sk-heading-spacing: -0.024em;
+
+    --sk-chart-1: oklch(0.43 max(calc(var(--c-accent) * 0.85), 0.09) var(--h-accent));
+    --sk-chart-2: oklch(0.68 0.15 50);
+    --sk-chart-area: none;
+    --sk-chart-width: 2.5;
+    --sk-chart-radius: 7;
+    --sk-chart-track: yes;
+    --sk-chart-bar-width: 30;
+    --sk-chart-cutout: 76%;
+    --sk-chart-arc: 6;
+    --sk-chart-gap: 3;
+
+    --h-gray: var(--h-accent);
+    --c-gray: 0.02;
+    --h-danger: 18;
+    --c-danger: 0.18;
+    --h-warning: 62;
+    --c-warning: 0.14;
+    --h-success: 160;
+    --c-success: 0.11;
+    --h-info: 245;
+    --c-info: 0.13;
+
+    --sk-night: oklch(0.285 calc(var(--c-accent) * 0.5) var(--h-gray));
+    --sk-night-line: oklch(1 0 0 / 0.13);
+
+    --sk-nav-gap: 6px;
+
+    --sk-heading-weight: 500;
+    --sk-nav-active: 400;
+    --sk-button-weight: 400;
+    --sk-radius-card: 14px;
+    --sk-radius-control: 9px;
+    --sk-radius-item: 8px;
+    --sk-radius-badge: 6px;
+    --sk-page: oklch(0.975 0.008 var(--h-gray));
+    --sk-tint: oklch(0.975 0.007 var(--h-gray));
+    --sk-hover: oklch(0.96 0.012 var(--h-gray));
+    --sk-active: oklch(0.945 0.032 var(--h-gray));
+    --sk-line: oklch(0.915 0.012 var(--h-gray));
+    --sk-control: inset 0 0 0 1px oklch(0.66 0.03 var(--h-gray));
+    --sk-button-line: inset 0 0 0 1px oklch(0.85 0.02 var(--h-gray));
+    --sk-card: 0 0 0 1px oklch(0.4 0.06 var(--h-gray) / 0.07), 0 1px 3px oklch(0.3 0.08 var(--h-gray) / 0.06);
+    --sk-stripe: transparent;
+    --sk-row-hover: oklch(0.98 0.008 var(--h-gray));
+    --sk-side: #fff;
+}
+:root.fi.dark {
+    --sk-chart-1: oklch(0.74 max(calc(var(--c-accent) * 0.75), 0.09) var(--h-accent));
+    --sk-chart-2: oklch(0.8 0.13 60);
+    --sk-night: oklch(0.29 calc(var(--c-accent) * 0.45) var(--h-gray));
+    --sk-page: oklch(0.175 0.02 var(--h-gray));
+    --sk-surface: oklch(0.218 0.024 var(--h-gray));
+    --sk-raised: oklch(0.26 0.028 var(--h-gray));
+    --sk-tint: oklch(0.245 0.025 var(--h-gray));
+    --sk-hover: oklch(0.28 0.03 var(--h-gray));
+    --sk-active: oklch(0.33 0.075 var(--h-gray));
+    --sk-line: oklch(0.31 0.028 var(--h-gray));
+    --sk-button: oklch(0.27 0.028 var(--h-gray));
+    --sk-button-line: inset 0 0 0 1px oklch(0.38 0.035 var(--h-gray));
+    --sk-control: inset 0 0 0 1px oklch(0.54 0.035 var(--h-gray));
+    --sk-card: 0 0 0 1px oklch(0.29 0.028 var(--h-gray));
+    --sk-row-hover: oklch(0.24 0.026 var(--h-gray));
+    --sk-side: oklch(0.2 0.022 var(--h-gray));
+}
+
+.fi-body {
+    --topbar-height: 4rem;
+}
+.fi-topbar {
+    min-height: 4rem;
+}
+.fi-header-heading {
+    font-size: 2rem;
+}
+.fi-section > .fi-section-header {
+    padding: 1rem 1.5rem;
+}
+
+.fi-wi-stats-overview .fi-section-content.fi-grid {
+    gap: 1px;
+    padding: 0.5rem;
+    overflow: clip;
+    border-radius: 18px;
+    background-color: var(--sk-night);
+    box-shadow: 0 18px 36px -22px oklch(0.25 0.1 var(--h-gray) / 0.7);
+}
+.fi-wi-stats-overview .fi-wi-stats-overview-stat {
+    --sk-ink: #fff;
+    --sk-ink-2: oklch(0.87 0.035 var(--h-gray));
+    --sk-ink-3: oklch(0.8 0.04 var(--h-gray));
+    height: 100%;
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+}
+.fi-wi-stats-overview .fi-wi-stats-overview-stat-description.fi-color {
+    --text: var(--color-300);
+    --dark-text: var(--color-300);
+}
+.fi-wi-stats-overview a.fi-wi-stats-overview-stat:hover {
+    background-color: oklch(1 0 0 / 0.09);
+}
+.fi-wi-stats-overview a.fi-wi-stats-overview-stat:focus-visible {
+    outline-color: #fff;
+    outline-offset: -3px;
+}
+.fi-wi-stats-overview-stat-value {
+    font-size: 2rem;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+}
+.fi-wi-stats-overview-stat-content {
+    row-gap: 0.25rem;
+}
+.fi-main a.bg-white.ring-1.shadow-sm:hover {
+    box-shadow:
+        0 0 0 1.5px var(--primary-400),
+        0 10px 24px -14px oklch(0.3 0.12 var(--h-gray) / 0.35);
+}
+
+.fi-ta-table > thead > tr > *,
+.fi-ta-table > thead .fi-ta-header-cell-sort-btn {
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+.fi-tabs:not(.fi-contained) {
+    margin-inline: 0;
+    padding: 4px;
+    width: fit-content;
+}
+
+:root.fi:has(> body > [data-beside='cool']) {
+    --sk-chart-2: oklch(0.65 0.13 245);
+}
+:root.fi.dark:has(> body > [data-beside='cool']) {
+    --sk-chart-2: oklch(0.6 0.15 255);
+}
+
+:root.fi {
+    --sky-top: oklch(0.22 calc(var(--c-accent) * 0.45) var(--h-gray));
+    --sky-foot: oklch(0.42 calc(var(--c-accent) * 0.75) var(--h-gray));
+    --ridge-1: oklch(0.47 calc(var(--c-accent) * 0.7) var(--h-gray));
+    --ridge-2: oklch(0.36 calc(var(--c-accent) * 0.62) var(--h-gray));
+    --ridge-3: oklch(0.27 calc(var(--c-accent) * 0.5) var(--h-gray));
+    --flag: oklch(0.76 0.16 55);
+}
+:root.fi.dark {
+    --sky-foot: oklch(0.36 calc(var(--c-accent) * 0.65) var(--h-gray));
+    --ridge-1: oklch(0.41 calc(var(--c-accent) * 0.6) var(--h-gray));
+    --ridge-2: oklch(0.31 calc(var(--c-accent) * 0.52) var(--h-gray));
+    --ridge-3: oklch(0.24 calc(var(--c-accent) * 0.45) var(--h-gray));
+}
+@media (min-width: 64rem) {
+    .fi-simple-layout:has(.sk-panel) .fi-simple-main {
+        box-shadow: none;
+    }
+    .fi-simple-layout:has(.sk-panel)::before {
+        content: '';
+        grid-area: 2 / 1 / 3 / 3;
+        z-index: -1;
+        border-radius: 20px;
+        box-shadow:
+            var(--sk-card),
+            0 40px 70px -40px oklch(0.25 0.1 var(--h-gray) / 0.7);
+    }
+}
+
+@media (max-width: 94rem) {
+    .fi-body {
+        --sk-nav-gap: 2px;
+    }
+}
