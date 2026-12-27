@@ -9,3 +9,15 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 - The Summit theme for Filament 5, in light and dark mode, with its login page, charts and optional error pages.
 - An Appearance page for the accent colour and the fonts of everyone, whose place and access the panel decides.
 - In local development, a way to switch between installed themes.
+
+### Changed
+
+- Charts have a line that grows stronger towards the last point, a soft glow, a fading area and a dotted grid.
+- Fields, editors, search boxes and buttons have the light line of a card.
+- Charts mark the last point of a line and show fewer dates.
+- The side menu has more room and paler icons.
+
+### Fixed
+
+- The top and bottom of a window follow its round corners.
+- The horizontal scroll bar of a table stays within the card.

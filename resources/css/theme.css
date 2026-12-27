@@ -9,16 +9,21 @@
     --sk-heading: 'Geist Variable';
     --sk-heading-spacing: -0.024em;
 
-    --sk-chart-1: oklch(0.43 max(calc(var(--c-accent) * 0.85), 0.09) var(--h-accent));
+    --sk-chart-1: oklch(0.5 max(var(--c-accent), 0.09) var(--h-accent));
     --sk-chart-2: oklch(0.68 0.15 50);
-    --sk-chart-area: none;
-    --sk-chart-width: 2.5;
-    --sk-chart-radius: 7;
-    --sk-chart-track: yes;
-    --sk-chart-bar-width: 30;
-    --sk-chart-cutout: 76%;
-    --sk-chart-arc: 6;
-    --sk-chart-gap: 3;
+    --sk-chart-area-ink: 0.2;
+    --sk-chart-stroke: fade;
+    --sk-chart-glow: 0.3;
+    --sk-chart-width: 3;
+    --sk-chart-grid: dotted;
+    --sk-chart-legend-place: top;
+    --sk-chart-bar: fade;
+    --sk-chart-bar-foot: 0.5;
+    --sk-chart-radius: 8;
+    --sk-chart-bar-width: 26;
+    --sk-chart-cutout: 80%;
+    --sk-chart-arc: 12;
+    --sk-chart-gap: 5;
 
     --h-gray: var(--h-accent);
     --c-gray: 0.02;
@@ -48,8 +53,6 @@
     --sk-hover: oklch(0.96 0.012 var(--h-gray));
     --sk-active: oklch(0.945 0.032 var(--h-gray));
     --sk-line: oklch(0.915 0.012 var(--h-gray));
-    --sk-control: inset 0 0 0 1px oklch(0.66 0.03 var(--h-gray));
-    --sk-button-line: inset 0 0 0 1px oklch(0.85 0.02 var(--h-gray));
     --sk-card: 0 0 0 1px oklch(0.4 0.06 var(--h-gray) / 0.07), 0 1px 3px oklch(0.3 0.08 var(--h-gray) / 0.06);
     --sk-stripe: transparent;
     --sk-row-hover: oklch(0.98 0.008 var(--h-gray));
@@ -67,8 +70,6 @@
     --sk-active: oklch(0.33 0.075 var(--h-gray));
     --sk-line: oklch(0.31 0.028 var(--h-gray));
     --sk-button: oklch(0.27 0.028 var(--h-gray));
-    --sk-button-line: inset 0 0 0 1px oklch(0.38 0.035 var(--h-gray));
-    --sk-control: inset 0 0 0 1px oklch(0.54 0.035 var(--h-gray));
     --sk-card: 0 0 0 1px oklch(0.29 0.028 var(--h-gray));
     --sk-row-hover: oklch(0.24 0.026 var(--h-gray));
     --sk-side: oklch(0.2 0.022 var(--h-gray));
