@@ -99,6 +99,22 @@ The fonts are Jost, Outfit, Urbanist, Figtree, Manrope, DM Sans, Onest, Geist an
 This draws the pages for errors such as 403, 404 and 500 in the theme, for the whole application. A view of your own in `resources/views/errors`
 comes first.
 
+### How the panel works
+
+The theme also sets how some parts work:
+
+- the menu stands at the top, and pages take the full width
+- filters, forms and records open from the side
+- the View button has an arrow, menus of actions are grey, and Restore and Delete have their own icons
+- an empty cell shows "—", and rows stay selected when you filter
+
+What a table, column or action sets for itself comes first. For a menu on the left, call `topNavigation(false)` on the panel after the plugin. To
+take only the looks:
+
+```php
+->behaviour(false)
+```
+
 ### Texts and translations
 
 ```bash
