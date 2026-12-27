@@ -400,6 +400,11 @@
         background-color 0.16s,
         transform 0.16s var(--sk-ease);
 }
+.fi-main a.bg-white.ring-1.shadow-sm:hover {
+    box-shadow:
+        inset 0 0 0 1px color-mix(in oklab, var(--sk-accent) 32%, var(--sk-line)),
+        var(--sk-card);
+}
 .fi-fieldset:not(.fi-fieldset-not-contained) {
     border-color: var(--sk-line);
     border-radius: var(--sk-radius-control);
