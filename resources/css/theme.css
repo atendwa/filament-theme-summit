@@ -100,8 +100,11 @@
     --sk-ink: #fff;
     --sk-ink-2: oklch(0.87 0.035 var(--h-gray));
     --sk-ink-3: oklch(0.8 0.04 var(--h-gray));
+    display: grid;
+    align-content: center;
     height: 100%;
-    padding: 1rem 1.25rem;
+    min-height: 9rem;
+    padding: 1.25rem;
     border-radius: 12px;
     background: none;
     box-shadow: none;

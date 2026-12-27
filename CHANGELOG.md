@@ -13,6 +13,8 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 
 ### Changed
 
+- Descriptions stay within a readable width and break into even lines, and meters are thinner.
+- The band of numbers is taller, with the numbers in the middle.
 - Icons beside words are paler than the words, code is as large as the text around it, and pointing at a row or an entry gives a lighter colour.
 - Charts have a line that grows stronger towards the last point, a soft glow, a fading area and a dotted grid.
 - Fields, editors, search boxes and buttons have the light line of a card.
