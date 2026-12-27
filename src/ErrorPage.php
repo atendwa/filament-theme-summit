@@ -14,11 +14,12 @@ final class ErrorPage
 {
     private const array CODES = [401, 403, 404, 419, 429, 503];
 
-    public static function register(): void
+    public static function register(Panel $panel): void
     {
         $own = __DIR__ . '/../resources/views';
         $paths = config()->array('view.paths');
-        $place = Themes::chosen() === SummitThemePlugin::ID ? 1 : count($paths);
+        $isFirst = blank(Themes::installed($panel));
+        $place = $isFirst || Themes::chosen() === SummitThemePlugin::ID ? 1 : count($paths);
 
         array_splice($paths, $place, 0, [$own]);
 

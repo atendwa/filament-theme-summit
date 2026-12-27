@@ -99,7 +99,7 @@ final class SummitThemePlugin implements Plugin
         }
 
         when(app()->isLocal(), fn () => EncryptCookies::except([Themes::COOKIE]));
-        when($this->hasErrorPages, fn () => ErrorPage::register());
+        when($this->hasErrorPages, fn () => ErrorPage::register($panel));
 
         AppearancePage::placeInCluster($this->cluster);
 

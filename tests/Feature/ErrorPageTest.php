@@ -5,6 +5,9 @@ declare(strict_types=1);
 use Atendwa\SummitTheme\ErrorPage;
 use Atendwa\SummitTheme\Look;
 use Atendwa\SummitTheme\SummitThemePlugin;
+use Atendwa\SummitTheme\Tests\Fixtures\OtherTheme;
+use Filament\Contracts\Plugin;
+use Filament\Panel;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -70,14 +73,18 @@ it('answers a program in JSON, without a page', function (): void {
     $this->getJson('/no-such-page')->assertNotFound()->assertHeader('content-type', 'application/json');
 });
 
-it('comes before the error pages of other themes only for the theme a developer chose', function (string $environment, int $place): void {
-    request()->cookies->set('filament-theme', 'filament-theme-summit');
-    app()->detectEnvironment(fn (): string => $environment);
+it('comes right after the pages of the application, and gives way to the theme a developer chose', function (array $others, string $chosen, int $place): void {
+    request()->cookies->set('filament-theme', $chosen);
+    app()->detectEnvironment(fn (): string => 'local');
     config(['view.paths' => ['app', 'other']]);
 
-    ErrorPage::register();
+    ErrorPage::register(Panel::make()->id('shop')->plugins(array_filter($others, fn (mixed $other): bool => $other instanceof Plugin)));
 
     $paths = array_map(fn (mixed $path): string|false => is_string($path) ? realpath($path) : false, config()->array('view.paths'));
 
     expect(array_search(dirname(__DIR__, 2) . '/resources/views', $paths, strict: true))->toBe($place);
-})->with([['local', 1], ['production', 2]]);
+})->with([
+    'the only theme' => [[], '', 1],
+    'the second theme' => [[new OtherTheme], '', 2],
+    'the second theme, chosen' => [[new OtherTheme], 'filament-theme-summit', 1],
+]);
