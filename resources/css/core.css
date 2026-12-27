@@ -1282,13 +1282,16 @@ input[type='checkbox'].fi-checkbox-input {
 .fi-ta-content-ctn {
     scrollbar-width: thin;
 }
-/* Firefox cannot inset the bar, so its ends are cut off, but not while a menu in the table is open. */
+/* Firefox cannot inset the bar, so its ends are cut off, but not of an empty table or while a menu is open. */
 @supports not selector(::-webkit-scrollbar) {
     .fi-ta-content-ctn {
         --cut: calc(var(--sk-radius-card) * 0.75);
         scrollbar-color: var(--sk-check-line) transparent;
     }
-    .fi-ta-content-ctn:not(:has([aria-expanded='true'], .fi-dropdown-panel:not([style*='display: none']))) {
+    .fi-ta-content-ctn:not(
+        :has([aria-expanded='true'], .fi-dropdown-panel:not([style*='display: none'])),
+        :has(+ .fi-ta-empty-state)
+    ) {
         clip-path: polygon(
             0 0,
             100% 0,
