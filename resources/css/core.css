@@ -1802,7 +1802,7 @@ a.fi-wi-stats-overview-stat {
     padding-top: 1.5rem;
 }
 @media (max-width: 40rem) {
-    .fi-simple-layout:has(.sk-backdrop, .sk-figure) .fi-simple-main {
+    .fi-simple-layout:not(:has(.sk-panel)) .fi-simple-main {
         width: calc(100% - 1.5rem);
     }
 }
