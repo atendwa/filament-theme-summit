@@ -26,6 +26,8 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 
 ### Fixed
 
+- Screen readers count the groups of the menu as part of it.
+- The words on badges are as large as in the other themes.
 - The last row of a table keeps its corners in Firefox.
 - An empty table keeps the ends of its head in Firefox.
 - Widgets beside each other have the same height.

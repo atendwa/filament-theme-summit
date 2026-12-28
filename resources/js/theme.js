@@ -87,3 +87,13 @@ const fadeBetweenPages = () => document.documentElement.setAttribute('wire:trans
 
 fadeBetweenPages();
 document.addEventListener('alpine:navigating', ({ detail }) => detail.onSwap(fadeBetweenPages));
+
+/* The menu is a list, and its groups are between the list and their item. For a screen reader the group is then the item. */
+const nameMenuGroups = () =>
+    document.querySelectorAll('.fi-topbar-nav-groups > .fi-dropdown').forEach((group) => {
+        group.setAttribute('role', 'listitem');
+        group.querySelector(':scope > .fi-dropdown-trigger > li')?.setAttribute('role', 'presentation');
+    });
+
+nameMenuGroups();
+document.addEventListener('livewire:navigated', nameMenuGroups);
