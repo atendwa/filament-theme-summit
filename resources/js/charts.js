@@ -48,13 +48,30 @@
         made.addColorStop(1, see(colour, to));
         return made;
     };
+    const stroke = ({ ctx, chartArea: area }, colour) => {
+        if (!area) return colour;
+        const made = ctx.createLinearGradient(area.left, 0, area.right, 0);
+        made.addColorStop(0, see(colour, 0.45));
+        made.addColorStop(0.6, colour);
+        return made;
+    };
     const area = (chart, colour, kind) => {
         if (kind === 'flat') return see(colour, 0.16);
-        if (kind === 'fade') return fade(chart, colour, 0.38, 0);
+        if (kind === 'fade') return fade(chart, colour, look(chart).number('area-ink', 0.38), 0);
         return pattern(chart.ctx, kind, see(colour, 0.06), see(colour, 0.3));
     };
-    const solid = (chart, colour, kind, isLying) => {
-        if (kind === 'fade') return fade(chart, colour, 1, 0.72, isLying);
+    const barArea = (chart, { parsed }, isLying) => {
+        const scale = Object.values(chart.scales).find((axis) => axis.isHorizontal() === isLying);
+        const value = parsed?.[isLying ? 'x' : 'y'];
+        if (!scale || !value) return chart.chartArea;
+        const [end, start] = [scale.getPixelForValue(value), scale.getPixelForValue(0)];
+        return isLying ? { right: end, left: start } : { top: end, bottom: start };
+    };
+    const solid = (chart, colour, kind, isLying, bar) => {
+        if (kind === 'fade') {
+            const chartArea = bar && chart.chartArea ? barArea(chart, bar, isLying) : chart.chartArea;
+            return fade({ ctx: chart.ctx, chartArea }, colour, 1, look(chart).number('bar-foot', 0.72), isLying);
+        }
         return ['hatch', 'dots', 'stripes'].includes(kind)
             ? pattern(chart.ctx, kind, see(colour), 'rgb(255 255 255 / .24)')
             : colour;
@@ -162,7 +179,13 @@
                 const isStacked = Object.values(options.scales ?? {}).some((axis) => axis.stacked);
                 Object.assign(set, {
                     backgroundColor: (context) =>
-                        solid(chart, paints ? paints[context.dataIndex % paints.length] : main, fill, isLying),
+                        solid(
+                            chart,
+                            paints ? paints[context.dataIndex % paints.length] : main,
+                            fill,
+                            isLying,
+                            isStacked ? null : context
+                        ),
                     borderColor: ground,
                     hoverBorderColor: ground,
                     borderWidth: isStacked ? 1 : 0,
@@ -196,6 +219,7 @@
             if (!isLine) return;
             const curve = read('curve', 'smooth');
             Object.assign(set, {
+                ...(read('stroke') === 'fade' ? { borderColor: () => stroke(chart, main) } : {}),
                 borderWidth: number('width', 2),
                 stepped: curve === 'step' ? 'middle' : false,
                 cubicInterpolationMode: curve === 'smooth' ? 'monotone' : 'default',
@@ -204,7 +228,10 @@
                 borderDash: read('dash') ? [[], [7, 5], [2, 4], [10, 4, 2, 4]][index % 4] : []
             });
             if (under !== 'none' && set.unstyled.fill === undefined && index < 2)
-                Object.assign(set, { fill: 'origin', backgroundColor: () => area(chart, main, under) });
+                Object.assign(set, {
+                    fill: index && (chart.data.datasets[0].type ?? type) === 'line' ? '-1' : 'origin',
+                    backgroundColor: () => area(chart, main, under)
+                });
             if (set.unstyled.fill) set.backgroundColor = () => area(chart, main, under === 'none' ? 'flat' : under);
         });
 
@@ -220,11 +247,21 @@
                 const isShown = { squares: true, columns: name !== along, none: false }[grid] ?? name === along;
                 (axis.grid ??= {}).display =
                     type === 'radar' || type === 'scatter' || type === 'bubble' ? true : name === 'r' || isShown;
+                // Chart.js has filled in its own 11 and 3 by now, so those count as not chosen.
+                const { ticks } = axis;
+                if ((ticks.maxTicksLimit ?? 11) === 11)
+                    ticks.maxTicksLimit = name === along ? number('ticks', 5) + 1 : 8;
+                if ((ticks.autoSkipPadding ?? 3) === 3) ticks.autoSkipPadding = 16;
                 (axis.border ??= {}).dash = { dashed: [5, 5], dotted: [2, 6], columns: [3, 4] }[grid] ?? [];
             }
         }
+        if (type === 'line' && read('end') === 'dot') (options.layout ??= {}).padding ??= { top: 4, right: 10 };
         if (type === 'doughnut') options.cutout = options.plugins?.filamentTheme?.cutout ?? read('cutout', '68%');
         const legend = ((options.plugins ??= {}).legend ??= {});
+        if (read('legend-place') === 'top' && !round.includes(type)) {
+            legend.position ??= 'top';
+            legend.align ??= 'end';
+        }
         Object.assign((legend.labels ??= {}), {
             usePointStyle: true,
             pointStyle: read('legend', 'circle'),
@@ -305,8 +342,20 @@
                         })
                     );
             },
+            beforeDatasetDraw(chart, { meta }) {
+                const { read, number, colour } = look(chart);
+                if (meta.type !== 'line' || !read('glow')) return;
+                const { ctx } = chart;
+                ctx.save();
+                ctx.shadowColor = see(hue(chart.data.datasets[meta.index], meta.index, colour), number('glow', 0.3));
+                ctx.shadowBlur = 14;
+                ctx.shadowOffsetY = 9 * chart.currentDevicePixelRatio;
+            },
+            afterDatasetDraw(chart, { meta }) {
+                if (meta.type === 'line' && look(chart).read('glow')) chart.ctx.restore();
+            },
             afterDatasetsDraw(chart, _, settings) {
-                const { read, isStyled, own, colour } = look(chart);
+                const { read, isStyled, own, colour, ground } = look(chart);
                 const {
                     ctx,
                     chartArea: { left, right, top, bottom }
@@ -340,6 +389,28 @@
                                 ctx.fill();
                             })
                         );
+                if (chart.config.type === 'line' && isStyled && read('end') === 'dot')
+                    chart
+                        .getSortedVisibleDatasetMetas()
+                        .filter((meta) => meta.type === 'line')
+                        .forEach((meta) => {
+                            const set = chart.data.datasets[meta.index];
+                            const last = set.data.findLastIndex((value) => value !== null && value !== undefined);
+                            const point = meta.data[last];
+                            if (!point || set.data.length < 3) return;
+                            const { x, y } = point.getProps(['x', 'y']);
+                            const ink = hue(set, meta.index, colour);
+                            for (const [size, paint] of [
+                                [9, see(ink, 0.16)],
+                                [6, ground],
+                                [4, ink]
+                            ]) {
+                                ctx.fillStyle = paint;
+                                ctx.beginPath();
+                                ctx.arc(x, y, size, 0, 2 * Math.PI);
+                                ctx.fill();
+                            }
+                        });
                 const [active] = chart.tooltip?.opacity ? chart.tooltip.getActiveElements() : [];
                 if (active && chart.config.type === 'line') {
                     ctx.strokeStyle = see(own.getPropertyValue('--sk-line-strong').trim() || '#94a3b8', 0.7);

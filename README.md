@@ -10,11 +10,26 @@
 
 A Filament theme: one night-blue panel of figures over calm white cards, in light and dark mode.
 
+<img class="filament-hidden" src="https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/cover.jpg" alt="The Summit theme for Filament">
+
 ![The dashboard in the Summit theme](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/dashboard.jpg)
 
 ![The same dashboard in dark mode](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/dashboard-dark.jpg)
 
-![The login page](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/login.jpg)
+| Tables | Records |
+|---|---|
+| ![A table with tabs, badges and stacked columns](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/table.jpg) | ![A record with its details on cards](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/record.jpg) |
+
+| Forms | Filters open from the side |
+|---|---|
+| ![A form with sections and a repeater](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/form.jpg) | ![The filters of a table in a panel at the side](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/filters.jpg) |
+
+| Tables in dark mode | The login page |
+|---|---|
+| ![The same table in dark mode](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/table-dark.jpg) | ![The login page](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/login.jpg) |
+
+[Every component on one page](https://github.com/atendwa/filament-theme-summit/blob/develop/art/components.jpg), also
+[in dark mode](https://github.com/atendwa/filament-theme-summit/blob/develop/art/components-dark.jpg), and [on a phone](https://github.com/atendwa/filament-theme-summit/blob/develop/art/phone.jpg).
 
 It styles every component of Filament, the login page, charts and, if you want, the error pages. It works beside a custom theme of your own.
 
@@ -50,6 +65,8 @@ $panel->plugin(
 ### Who may change the appearance
 
 The plugin adds an Appearance page, where the accent colour and the fonts are chosen. A choice holds for everyone who uses the panel.
+
+![The Appearance page, with colours, fonts and an example](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/appearance.jpg)
 
 `authorize()` says who may open that page. Without it, the page is open in local development and closed everywhere else.
 
@@ -99,6 +116,24 @@ The fonts are Jost, Outfit, Urbanist, Figtree, Manrope, DM Sans, Onest, Geist an
 This draws the pages for errors such as 403, 404 and 500 in the theme, for the whole application. A view of your own in `resources/views/errors`
 comes first.
 
+![The page for error 404 in the theme](https://raw.githubusercontent.com/atendwa/filament-theme-summit/develop/art/error.jpg)
+
+### How the panel works
+
+The theme also sets how some parts work:
+
+- the menu stands at the top, and pages take the full width
+- filters, forms and records open from the side
+- the View button has an arrow, menus of actions are grey, and Restore and Delete have their own icons
+- an empty cell shows "—", and rows stay selected when you filter
+
+What a table, column or action sets for itself comes first. For a menu on the left, call `topNavigation(false)` on the panel after the plugin. To
+take only the looks:
+
+```php
+->behaviour(false)
+```
+
 ### Texts and translations
 
 ```bash
@@ -132,6 +167,7 @@ Appearance page. Your browser remembers which one you chose. Outside local devel
 - [Summit](https://github.com/atendwa/filament-theme-summit)
 - [Codebook](https://github.com/atendwa/filament-theme-codebook)
 - [Harbour](https://github.com/atendwa/filament-theme-harbour)
+- [Abacus](https://github.com/atendwa/filament-theme-abacus)
 
 ## Extending
 

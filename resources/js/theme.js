@@ -1,5 +1,16 @@
 import './charts.js';
 
+/* The size of one dot of the screen, and of a line of whole dots. At 125% a line of 1px is one dot here and two there. */
+const measureDots = () => {
+    const { style } = document.documentElement;
+
+    style.setProperty('--sk-dot', `${1 / devicePixelRatio}px`);
+    style.setProperty('--sk-hair', `${Math.max(1, Math.floor(devicePixelRatio)) / devicePixelRatio}px`);
+};
+
+measureDots();
+window.addEventListener('resize', measureDots);
+
 const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const fadeOver = (change) =>
@@ -14,6 +25,22 @@ window.addEventListener('theme-changed', (event) => {
 
     fadeOver(() => window.dispatchEvent(Object.assign(again, { isFading: true })));
 });
+
+/* Tells which tables have a bar to scroll sideways, for the Firefox rule in core.css. */
+if (!CSS.supports('selector(::-webkit-scrollbar)')) {
+    const tables = new ResizeObserver((entries) =>
+        entries.forEach(({ target }) =>
+            target.toggleAttribute('data-has-bar', target.offsetHeight - target.clientHeight > 3)
+        )
+    );
+    const watch = () => document.querySelectorAll('.fi-ta-content-ctn').forEach((table) => tables.observe(table));
+
+    new MutationObserver(watch).observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributeFilter: ['data-has-bar']
+    });
+}
 
 const slideTabMark = (changes) => {
     if (isStill()) return;
@@ -60,3 +87,13 @@ const fadeBetweenPages = () => document.documentElement.setAttribute('wire:trans
 
 fadeBetweenPages();
 document.addEventListener('alpine:navigating', ({ detail }) => detail.onSwap(fadeBetweenPages));
+
+/* The menu is a list, and its groups are between the list and their item. For a screen reader the group is then the item. */
+const nameMenuGroups = () =>
+    document.querySelectorAll('.fi-topbar-nav-groups > .fi-dropdown').forEach((group) => {
+        group.setAttribute('role', 'listitem');
+        group.querySelector(':scope > .fi-dropdown-trigger > li')?.setAttribute('role', 'presentation');
+    });
+
+nameMenuGroups();
+document.addEventListener('livewire:navigated', nameMenuGroups);

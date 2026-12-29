@@ -5,10 +5,13 @@ declare(strict_types=1);
 use Atendwa\SummitTheme\Font;
 use Atendwa\SummitTheme\Look;
 use Atendwa\SummitTheme\SummitThemePlugin;
+use Atendwa\SummitTheme\Theme;
 use Illuminate\Support\Facades\Schema;
 
 it('dresses the login page and the pages behind it', function (): void {
-    $this->get('/office/login')->assertOk()->assertSee('summit.css')->assertSee('summit.js')->assertSee('sk-scene');
+    $login = $this->get('/office/login')->assertOk()->assertSee('summit.css')->assertSee('summit.js');
+
+    expect(str_contains((string) $login->getContent(), 'sk-scene'))->toBe(Theme::PICTURE_ON_LOGIN);
 
     $this->signIn();
 
