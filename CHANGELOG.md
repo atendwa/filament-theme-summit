@@ -26,6 +26,7 @@ All notable changes to `atendwa/filament-theme-summit` are documented here, in t
 
 ### Fixed
 
+- The small chart in a card of figures stays inside the card.
 - Screen readers count the groups of the menu as part of it.
 - The words on badges are as large as in the other themes.
 - The last row of a table keeps its corners in Firefox.

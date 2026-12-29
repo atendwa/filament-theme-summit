@@ -104,6 +104,8 @@
     align-content: center;
     height: 100%;
     min-height: 9rem;
+    --sk-stat-x: 1.25rem;
+    --sk-stat-y: 1.25rem;
     padding: 1.25rem;
     border-radius: 12px;
     background: none;
